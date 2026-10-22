@@ -1,9 +1,11 @@
 # Homepage Editor: edits Homepage's config in place (same folder Homepage mounts).
-#   docker compose up -d --build
+#   docker compose up -d
 # Edit the volume paths below to point at your own Homepage config folder before running.
 services:
   homepage-editor:
-    build: .
+    image: ghcr.io/jchisholm59/homepage-editor:latest
+    # Or build it yourself from this clone instead (then: docker compose up -d --build):
+    # build: .
     container_name: homepage-editor
     restart: unless-stopped
     ports:

@@ -65,16 +65,14 @@ don't need a second tab open to remember what a field does.
 
 Homepage Editor runs as its own container, pointed at the same config folder Homepage uses.
 
-1. Either clone this repo and edit the `compose.yaml` it ships with (run it from inside the clone: it builds
-   from the `Dockerfile` next to it), or save the one below anywhere you like (it builds straight from this
-   GitHub repo, so it doesn't need a clone). Either way, point the two volume lines at your own Homepage config:
+1. Save this as `compose.yaml` anywhere you like (no clone needed: it pulls the prebuilt image, for
+   amd64 and arm64, from GitHub's container registry) and point the two volume lines at your own
+   Homepage config:
 
    ```yaml
    services:
      homepage-editor:
-       # Builds from GitHub, so this file works in any folder. (The compose.yaml in the repo uses
-       # `build: .` instead, and must be run from inside the clone.)
-       build: https://github.com/jchisholm59/homepage-editor.git#main
+       image: ghcr.io/jchisholm59/homepage-editor:latest
        container_name: homepage-editor
        restart: unless-stopped
        ports:
@@ -110,9 +108,13 @@ Homepage Editor runs as its own container, pointed at the same config folder Hom
 3. If you want a login, put `EDITOR_PASSWORD=...` in a `.env` file next to `compose.yaml` (any
    username works — it's a single shared password, not a user system).
 4. ```
-   docker compose up -d --build
+   docker compose up -d
    ```
 5. Open `http://<this-host>:7200`.
+
+To update later: `docker compose pull && docker compose up -d`. Prefer to build it yourself? Replace the
+`image:` line with `build: https://github.com/jchisholm59/homepage-editor.git#main` (or clone the repo and
+use the `compose.yaml` in it with `build: .`), then run `docker compose up -d --build`.
 
 ### Environment variables
 
