@@ -125,7 +125,7 @@ export async function renderSettings(root) {
   };
   for (const [page, label] of pages) {
     toc.append(h('div', {class: 'muted', style: 'padding:6px 8px;font-size:11px;text-transform:uppercase'}, label));
-    for (const s of store.catalog.configs[page].sections.filter(s => s.id !== 'intro'))
+    for (const s of all.filter(s => s.page === page && s.id !== 'intro'))
       toc.append(h('button', {class: s.level === 3 ? 'sub' : '', 'data-key': `${page}:${s.id}`, onclick: () => select(s)}, s.title));
   }
   root.replaceChildren(
@@ -199,9 +199,9 @@ export async function renderFiles(root, selected) {
         files.map(f => h('option', {value: f.name, selected: f.name === selected}, `${f.name} (${f.size} bytes)`))),
       h('span', {class: 'muted'}, 'Plain-text editing for anything the other tabs don\'t cover (custom.css, docker.yaml…).'),
       h('span', {class: 'spacer'}), saveBtn),
-    file.dirty && store.files[selected].model && JSON.stringify(store.files[selected].model) !== JSON.stringify(store.files[selected].data)
-      ? h('div', {class: 'banner'}, `You also have unsaved changes to ${selected} in another tab. Save or discard those first; this text editor shows the file as saved.`)
-      : null,
+    ...(file.dirty && store.files[selected].model && JSON.stringify(store.files[selected].model) !== JSON.stringify(store.files[selected].data)
+      ? [h('div', {class: 'banner'}, `You also have unsaved changes to ${selected} in another tab. Save or discard those first; this text editor shows the file as saved.`)]
+      : []),
     ta, err);
 }
 
