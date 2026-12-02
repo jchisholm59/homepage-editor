@@ -60,7 +60,7 @@ aside#preview { width: 46%; border-left: 1px solid var(--line); display: flex; f
 .group-head .actions { margin-left: auto; display: flex; gap: 6px; }
 .drag { cursor: grab; color: var(--muted); user-select: none; padding: 0 4px; }
 .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; min-height: 40px; }
-.items.nested { grid-column: 1 / -1; }
+.items.nested { grid-column: 1 / -1; display: block; }
 .card {
   display: flex; gap: 10px; align-items: flex-start; background: var(--panel2); border: 1px solid var(--line);
   border-radius: 9px; padding: 8px; cursor: pointer; position: relative; min-width: 0;
